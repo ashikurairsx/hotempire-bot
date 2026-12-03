@@ -2,13 +2,15 @@ const TelegramBot = require("node-telegram-bot-api");
 const express = require("express");
 const path = require("path");
 
-// ─── CONFIG ───────────────────────────────────────────────
 const TOKEN = process.env.BOT_TOKEN;
 const PORT = process.env.PORT || 3000;
 const RENDER_URL = process.env.RENDER_URL;
 const CHANNEL = "https://t.me/HotEmpire18";
 
-// ─── EXPRESS FIRST ────────────────────────────────────────
+const VIDEO_WELCOME = "http://hc1.checker.in/file2link/videos/file_709361.mp4";
+const VIDEO_BG1 = "http://hc1.checker.in/file2link/videos/file_709355.mp4/";
+const VIDEO_BG2 = "http://hc1.checker.in/file2link/videos/file_709356.mp4/";
+
 const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "public")));
@@ -21,18 +23,14 @@ app.get("/join/:platform", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "landing.html"));
 });
 
-// ─── SERVER LISTEN FIRST, BOT AFTER ──────────────────────
 const server = app.listen(PORT, () => {
-  console.log(`⚡ Server চালু হয়েছে port ${PORT} এ`);
+  console.log(`⚡ Server চালু port ${PORT}`);
 
-  // ─── BOT INIT AFTER SERVER IS READY ─────────────────
   const bot = new TelegramBot(TOKEN, { webHook: false });
 
   bot.setWebHook(`${RENDER_URL}/bot${TOKEN}`).then(() => {
-    console.log(`✅ Webhook সেট হয়েছে: ${RENDER_URL}/bot${TOKEN}`);
-  }).catch(err => {
-    console.error("❌ Webhook error:", err.message);
-  });
+    console.log(`✅ Webhook সেট: ${RENDER_URL}/bot${TOKEN}`);
+  }).catch(err => console.error("❌ Webhook:", err.message));
 
   app.post(`/bot${TOKEN}`, (req, res) => {
     bot.processUpdate(req.body);
@@ -71,60 +69,76 @@ const server = app.listen(PORT, () => {
     };
   }
 
-  // ─── WELCOME MESSAGE ──────────────────────────────────
-  const welcomeMsg = `
-💋 *স্বাগতম HotEmpire তে!* 💋
+  const welcomeCaption = `
+🔥 *স্বাগতম HotEmpire তে!* 🔥
 
-🔥 আমাদের সাথে যোগ দাও এবং উপভোগ করো:
+💋 আমাদের সাথে যোগ দাও এবং উপভোগ করো:
 
 🎬 একচেটিয়া ভিডিও কন্টেন্ট
 🔴 লাইভ চ্যাট ও আড্ডা
 💃 নতুন কন্টেন্ট প্রতিদিন
-🌟 ফ্রিতে দেখার সুযোগ
+🌟 সম্পূর্ণ ফ্রিতে দেখার সুযোগ
 
 👇 *তোমার পছন্দের প্ল্যাটফর্ম বেছে নাও:*
 `;
 
-  // ─── PLATFORM DATA ────────────────────────────────────
   const platforms = {
     platform_whatsapp: {
-      msg: `📱 *WhatsApp এ যোগ দাও!*\n\n🔥 ফ্রিতে ভিডিও দেখো\n💬 লাইভ চ্যাটে অংশ নাও\n🌟 প্রতিদিন নতুন কন্টেন্ট\n\n👇 নিচের বাটনে চাপো:`,
+      msg: `📱 *WhatsApp এ যোগ দাও!*\n\n🔥 ফ্রিতে ভিডিও দেখো\n💬 লাইভ চ্যাটে অংশ নাও\n🌟 প্রতিদিন নতুন কন্টেন্ট\n\n🔗 নিচের লিংকে ক্লিক করো:`,
       link: `${RENDER_URL}/join/whatsapp`,
     },
     platform_telegram: {
-      msg: `✈️ *Telegram এ যোগ দাও!*\n\n🔥 একচেটিয়া কন্টেন্ট\n🔴 লাইভ আড্ডা\n🌟 সম্পূর্ণ ফ্রি\n\n👇 নিচের বাটনে চাপো:`,
-      link: CHANNEL,
+      msg: `✈️ *Telegram এ যোগ দাও!*\n\n🔥 একচেটিয়া কন্টেন্ট\n🔴 লাইভ আড্ডা\n🌟 সম্পূর্ণ ফ্রি\n\n🔗 নিচের লিংকে ক্লিক করো:`,
+      link: `${RENDER_URL}/join/telegram`,
     },
     platform_imo: {
-      msg: `💬 *IMO তে যোগ দাও!*\n\n🔥 ফ্রি ভিডিও কল\n💃 লাইভ কন্টেন্ট\n🌟 প্রতিদিন আপডেট\n\n👇 নিচের বাটনে চাপো:`,
+      msg: `💬 *IMO তে যোগ দাও!*\n\n🔥 ফ্রি ভিডিও কল\n💃 লাইভ কন্টেন্ট\n🌟 প্রতিদিন আপডেট\n\n🔗 নিচের লিংকে ক্লিক করো:`,
       link: `${RENDER_URL}/join/imo`,
     },
   };
 
-  // ─── /start ───────────────────────────────────────────
-  bot.onText(/\/start/, (msg) => {
+  // ─── /start -- SEND VIDEO FIRST ───────────────────────
+  bot.onText(/\/start/, async (msg) => {
     const chatId = msg.chat.id;
     const name = msg.from.first_name || "বন্ধু";
-    bot.sendPhoto(
-      chatId,
-      "https://hc1.checker.in/file2link/photos/file_709362.jpg/file_709362.jpg",
-      {
-        caption: `হ্যালো *${name}* 👋\n\n${welcomeMsg}`,
+
+    try {
+      // step 1: send welcome video
+      await bot.sendVideo(chatId, VIDEO_WELCOME, {
+        caption: `🔥 হ্যালো *${name}* 👋\n\nHotEmpire তে স্বাগতম!`,
         parse_mode: "Markdown",
-        ...mainMenu,
-      }
-    ).catch(() => {
-      // fallback if photo fails
-      bot.sendMessage(chatId, `হ্যালো *${name}* 👋\n\n${welcomeMsg}`, {
+        supports_streaming: true,
+      });
+
+      // step 2: send menu after video
+      await bot.sendMessage(chatId, welcomeCaption, {
         parse_mode: "Markdown",
         ...mainMenu,
       });
-    });
+    } catch (err) {
+      // fallback to photo if video fails
+      try {
+        await bot.sendPhoto(
+          chatId,
+          "https://hc1.checker.in/file2link/photos/file_709362.jpg/file_709362.jpg",
+          {
+            caption: `হ্যালো *${name}* 👋\n\n${welcomeCaption}`,
+            parse_mode: "Markdown",
+            ...mainMenu,
+          }
+        );
+      } catch (e) {
+        bot.sendMessage(chatId, welcomeCaption, {
+          parse_mode: "Markdown",
+          ...mainMenu,
+        });
+      }
+    }
   });
 
   // ─── /menu ────────────────────────────────────────────
   bot.onText(/\/menu/, (msg) => {
-    bot.sendMessage(msg.chat.id, welcomeMsg, {
+    bot.sendMessage(msg.chat.id, welcomeCaption, {
       parse_mode: "Markdown",
       ...mainMenu,
     });
@@ -140,15 +154,15 @@ const server = app.listen(PORT, () => {
   });
 
   // ─── CALLBACKS ────────────────────────────────────────
-  bot.on("callback_query", (query) => {
+  bot.on("callback_query", async (query) => {
     const chatId = query.message.chat.id;
     const msgId = query.message.message_id;
     const data = query.data;
 
-    bot.answerCallbackQuery(query.id).catch(() => {});
+    await bot.answerCallbackQuery(query.id).catch(() => {});
 
     if (data === "main_menu") {
-      bot.editMessageText(welcomeMsg, {
+      bot.editMessageText(welcomeCaption, {
         chat_id: chatId,
         message_id: msgId,
         parse_mode: "Markdown",
@@ -168,7 +182,7 @@ const server = app.listen(PORT, () => {
     }
   });
 
-  // ─── UNKNOWN MESSAGES ─────────────────────────────────
+  // ─── UNKNOWN ──────────────────────────────────────────
   bot.on("message", (msg) => {
     if (msg.text && !msg.text.startsWith("/")) {
       bot.sendMessage(
@@ -179,18 +193,15 @@ const server = app.listen(PORT, () => {
     }
   });
 
-  // ─── ERROR HANDLERS ───────────────────────────────────
-  bot.on("polling_error", (err) => console.error("Polling error:", err.message));
-  bot.on("webhook_error", (err) => console.error("Webhook error:", err.message));
+  bot.on("polling_error", (err) => console.error("Polling:", err.message));
+  bot.on("webhook_error", (err) => console.error("Webhook:", err.message));
 
-  console.log("🤖 HackDeck Bot চালু হয়েছে...");
+  console.log("🤖 HotEmpire Bot চালু হয়েছে!");
 });
 
-// ─── PROCESS ERROR HANDLERS ───────────────────────────────
 process.on("uncaughtException", (err) => {
-  console.error("Uncaught Exception:", err.message);
+  console.error("uncaughtException:", err.message);
 });
-
 process.on("unhandledRejection", (reason) => {
-  console.error("Unhandled Rejection:", reason);
+  console.error("unhandledRejection:", reason);
 });
