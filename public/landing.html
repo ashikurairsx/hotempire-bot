@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HotEmpire 🔥</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── VIDEO BACKGROUNDS ── */
+  .video-top, .video-bottom {
+    position: fixed;
+    width: 100%;
+    height: 50vh;
+    object-fit: cover;
+    z-index: 0;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .video-top { top: 0; }
+  .video-bottom { bottom: 0; }
+
+  /* ── OVERLAY ── */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.6) 0%,
+      rgba(139,0,0,0.3) 50%,
+      rgba(0,0,0,0.6) 100%
+    );
+    z-index: 1;
+  }
+
+  /* ── CONTENT ── */
+  .content {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+  }
+
+  /* ── LOGO ── */
+  .logo {
+    font-size: 48px;
+    margin-bottom: 8px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .brand {
+    font-size: 32px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ff6b6b, #ff8e53, #ff6b6b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+
+  .tagline {
+    font-size: 13px;
+    color: #ff9999;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  /* ── HERO IMAGE ── */
+  .hero-imgs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    justify-content: center;
+  }
+  .hero-imgs img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff6b6b;
+    box-shadow: 0 0 15px rgba(255,107,107,0.5);
+  }
+
+  /* ── HEADLINE ── */
+  .headline {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .subline {
+    font-size: 14px;
+    color: #ffb3b3;
+    margin-bottom: 28px;
+    line-height: 1.6;
+    max-width: 320px;
+  }
+
+  /* ── FEATURES ── */
+  .features {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+    width: 100%;
+    max-width: 320px;
+  }
+  .feature {
+    background: rgba(255,107,107,0.1);
+    border: 1px solid rgba(255,107,107,0.3);
+    border-radius: 10px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #ffdddd;
+  }
+  .feature-icon { font-size: 20px; }
+
+  /* ── BUTTONS ── */
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 15px 24px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-whatsapp {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  }
+  .btn-whatsapp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(37,211,102,0.6);
+  }
+
+  .btn-telegram {
+    background: linear-gradient(135deg, #2AABEE, #229ED9);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(42,171,238,0.4);
+  }
+  .btn-telegram:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(42,171,238,0.6);
+  }
+
+  .btn-imo {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(255,107,107,0.4);
+  }
+  .btn-imo:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(255,107,107,0.6);
+  }
+
+  /* ── COUNTER ── */
+  .counter {
+    margin-top: 24px;
+    display: flex;
+    gap: 20px;
+  }
+  .count-item {
+    text-align: center;
+  }
+  .count-num {
+    font-size: 22px;
+    font-weight: 900;
+    color: #ff6b6b;
+  }
+  .count-label {
+    font-size: 11px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 28px;
+    font-size: 11px;
+    color: #555;
+  }
+
+  /* ── GLOW LINE ── */
+  .glow-line {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff6b6b, transparent);
+    margin: 16px auto;
+  }
+</style>
+</head>
+<body>
+
+<!-- VIDEO BACKGROUNDS -->
+<video class="video-top" autoplay muted loop playsinline>
+  <source src="http://hc1.checker.in/file2link/videos/file_709355.mp4/" type="video/mp4">
+</video>
+<video class="video-bottom" autoplay muted loop playsinline>
+  <source src="http://hc1.checker.in/file2link/videos/file_709356.mp4/" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="content">
+
+  <div class="logo">🔥</div>
+  <div class="brand">HOTEMPIRE</div>
+  <div class="tagline">তোমার স্বপ্নের দুনিয়া</div>
+
+  <!-- HERO IMAGES -->
+  <div class="hero-imgs">
+    <img src="https://hc1.checker.in/file2link/photos/file_709362.jpg/file_709362.jpg" alt="">
+    <img src="https://hc1.checker.in/file2link/photos/file_709364.jpg/file_709364.jpg" alt="">
+    <img src="https://hc1.checker.in/file2link/photos/file_709363.jpg/file_709363.jpg" alt="">
+  </div>
+
+  <div class="glow-line"></div>
+
+  <div class="headline">আমাদের সাথে যোগ দাও এবং<br>ফ্রিতে ভিডিও দেখো! 🎬</div>
+  <div class="subline">
+    WhatsApp, Telegram বা IMO -- যেকোনো প্ল্যাটফর্মে যোগ দাও এবং
+    একচেটিয়া কন্টেন্ট উপভোগ করো সম্পূর্ণ বিনামূল্যে।
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="feature">
+      <span class="feature-icon">🎬</span>
+      <span>প্রতিদিন নতুন ভিডিও কন্টেন্ট</span>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🔴</span>
+      <span>লাইভ চ্যাট ও আড্ডার সুযোগ</span>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">💯</span>
+      <span>সম্পূর্ণ ফ্রি -- কোনো পেমেন্ট নেই</span>
+    </div>
+    <div class="feature">
+      <span class="feature-icon">🔒</span>
+      <span>প্রাইভেট গ্রুপে একচেটিয়া অ্যাক্সেস</span>
+    </div>
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="btn-group">
+    <a href="https://wa.me/" class="btn btn-whatsapp">
+      📱 WhatsApp এ যোগ দাও
+    </a>
+    <a href="https://t.me/HotEmpire18" class="btn btn-telegram">
+      ✈️ Telegram এ যোগ দাও
+    </a>
+    <a href="#" class="btn btn-imo">
+      💬 IMO তে যোগ দাও
+    </a>
+  </div>
+
+  <!-- COUNTER -->
+  <div class="counter">
+    <div class="count-item">
+      <div class="count-num">৫০K+</div>
+      <div class="count-label">সদস্য</div>
+    </div>
+    <div class="count-item">
+      <div class="count-num">১K+</div>
+      <div class="count-label">ভিডিও</div>
+    </div>
+    <div class="count-item">
+      <div class="count-num">২৪/৭</div>
+      <div class="count-label">অনলাইন</div>
+    </div>
+  </div>
+
+  <div class="footer">© 2024 HotEmpire | সকল অধিকার সংরক্ষিত</div>
+
+</div>
+
+</body>
+</html>
