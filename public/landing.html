@@ -15,30 +15,35 @@
     overflow-x: hidden;
   }
 
-  /* ── VIDEO BACKGROUNDS ── */
-  .video-top, .video-bottom {
+  /* ── VIDEO SPLIT BACKGROUND ── */
+  .video-wrapper {
     position: fixed;
-    width: 100%;
-    height: 50vh;
-    object-fit: cover;
+    inset: 0;
     z-index: 0;
-    opacity: 0.35;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .video-wrapper video {
+    width: 100%;
+    height: 50%;
+    object-fit: cover;
+    opacity: 0.4;
     pointer-events: none;
   }
-  .video-top { top: 0; }
-  .video-bottom { bottom: 0; }
 
-  /* ── OVERLAY ── */
+  /* ── DARK OVERLAY ── */
   .overlay {
     position: fixed;
     inset: 0;
+    z-index: 1;
     background: linear-gradient(
       to bottom,
-      rgba(0,0,0,0.6) 0%,
-      rgba(139,0,0,0.3) 50%,
-      rgba(0,0,0,0.6) 100%
+      rgba(0,0,0,0.55) 0%,
+      rgba(100,0,30,0.25) 40%,
+      rgba(100,0,30,0.25) 60%,
+      rgba(0,0,0,0.55) 100%
     );
-    z-index: 1;
   }
 
   /* ── CONTENT ── */
@@ -50,102 +55,117 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 24px 16px;
     text-align: center;
   }
 
   /* ── LOGO ── */
-  .logo {
-    font-size: 48px;
-    margin-bottom: 8px;
-    animation: pulse 2s infinite;
+  .logo-wrap {
+    margin-bottom: 10px;
   }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.1); }
+  .logo {
+    font-size: 52px;
+    display: block;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
   }
 
   .brand {
-    font-size: 32px;
+    font-size: 34px;
     font-weight: 900;
-    background: linear-gradient(135deg, #ff6b6b, #ff8e53, #ff6b6b);
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    letter-spacing: 3px;
-    margin-bottom: 6px;
+    letter-spacing: 4px;
   }
 
   .tagline {
-    font-size: 13px;
+    font-size: 12px;
     color: #ff9999;
-    letter-spacing: 2px;
-    margin-bottom: 24px;
+    letter-spacing: 3px;
     text-transform: uppercase;
+    margin-bottom: 20px;
   }
 
-  /* ── HERO IMAGE ── */
+  /* ── PROFILE PICS ── */
   .hero-imgs {
     display: flex;
-    gap: 10px;
-    margin-bottom: 24px;
+    gap: 12px;
     justify-content: center;
+    margin-bottom: 20px;
   }
   .hero-imgs img {
-    width: 90px;
-    height: 90px;
+    width: 80px;
+    height: 80px;
     border-radius: 50%;
     object-fit: cover;
-    border: 2px solid #ff6b6b;
-    box-shadow: 0 0 15px rgba(255,107,107,0.5);
+    border: 2px solid #ff416c;
+    box-shadow: 0 0 18px rgba(255,65,108,0.6);
+    transition: transform 0.3s;
+  }
+  .hero-imgs img:hover { transform: scale(1.1); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff416c, transparent);
+    margin: 0 auto 18px;
   }
 
   /* ── HEADLINE ── */
   .headline {
     font-size: 20px;
-    font-weight: 700;
-    color: #fff;
-    margin-bottom: 8px;
+    font-weight: 800;
     line-height: 1.4;
+    margin-bottom: 10px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
   }
 
   .subline {
-    font-size: 14px;
-    color: #ffb3b3;
-    margin-bottom: 28px;
-    line-height: 1.6;
-    max-width: 320px;
+    font-size: 13px;
+    color: #ffcccc;
+    line-height: 1.7;
+    max-width: 300px;
+    margin-bottom: 24px;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.9);
   }
 
   /* ── FEATURES ── */
   .features {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 28px;
+    gap: 8px;
+    margin-bottom: 24px;
     width: 100%;
-    max-width: 320px;
+    max-width: 300px;
   }
   .feature {
-    background: rgba(255,107,107,0.1);
-    border: 1px solid rgba(255,107,107,0.3);
+    background: rgba(255,65,108,0.12);
+    border: 1px solid rgba(255,65,108,0.3);
     border-radius: 10px;
-    padding: 12px 16px;
+    padding: 11px 14px;
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 14px;
-    color: #ffdddd;
+    gap: 10px;
+    font-size: 13px;
+    color: #ffe0e0;
+    text-align: left;
+    backdrop-filter: blur(4px);
   }
-  .feature-icon { font-size: 20px; }
 
   /* ── BUTTONS ── */
   .btn-group {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
     width: 100%;
-    max-width: 320px;
+    max-width: 300px;
+    margin-bottom: 24px;
   }
 
   .btn {
@@ -153,62 +173,59 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 15px 24px;
+    padding: 14px 20px;
     border-radius: 50px;
     font-size: 15px;
     font-weight: 700;
     text-decoration: none;
+    color: #fff;
     transition: all 0.3s ease;
-    border: none;
     cursor: pointer;
+    backdrop-filter: blur(4px);
   }
 
   .btn-whatsapp {
     background: linear-gradient(135deg, #25D366, #128C7E);
-    color: #fff;
-    box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    box-shadow: 0 4px 20px rgba(37,211,102,0.35);
   }
   .btn-whatsapp:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 25px rgba(37,211,102,0.6);
+    box-shadow: 0 6px 28px rgba(37,211,102,0.55);
   }
 
   .btn-telegram {
-    background: linear-gradient(135deg, #2AABEE, #229ED9);
-    color: #fff;
-    box-shadow: 0 4px 20px rgba(42,171,238,0.4);
+    background: linear-gradient(135deg, #2AABEE, #1a85c2);
+    box-shadow: 0 4px 20px rgba(42,171,238,0.35);
   }
   .btn-telegram:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 25px rgba(42,171,238,0.6);
+    box-shadow: 0 6px 28px rgba(42,171,238,0.55);
   }
 
   .btn-imo {
-    background: linear-gradient(135deg, #ff6b6b, #ee5a24);
-    color: #fff;
-    box-shadow: 0 4px 20px rgba(255,107,107,0.4);
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    box-shadow: 0 4px 20px rgba(255,65,108,0.35);
   }
   .btn-imo:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 25px rgba(255,107,107,0.6);
+    box-shadow: 0 6px 28px rgba(255,65,108,0.55);
   }
 
   /* ── COUNTER ── */
   .counter {
-    margin-top: 24px;
     display: flex;
-    gap: 20px;
+    gap: 28px;
+    margin-bottom: 20px;
   }
-  .count-item {
-    text-align: center;
-  }
+  .count-item { text-align: center; }
   .count-num {
     font-size: 22px;
     font-weight: 900;
-    color: #ff6b6b;
+    color: #ff416c;
+    text-shadow: 0 0 10px rgba(255,65,108,0.5);
   }
   .count-label {
-    font-size: 11px;
+    font-size: 10px;
     color: #888;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -216,71 +233,77 @@
 
   /* ── FOOTER ── */
   .footer {
-    margin-top: 28px;
     font-size: 11px;
-    color: #555;
+    color: #444;
   }
 
-  /* ── GLOW LINE ── */
-  .glow-line {
-    width: 80px;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #ff6b6b, transparent);
-    margin: 16px auto;
+  /* ── PULSE RING on logo ── */
+  .pulse-ring {
+    display: inline-block;
+    position: relative;
+  }
+  .pulse-ring::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,65,108,0.5);
+    animation: ring 2s ease-out infinite;
+  }
+  @keyframes ring {
+    0% { transform: scale(0.9); opacity: 1; }
+    100% { transform: scale(1.4); opacity: 0; }
   }
 </style>
 </head>
 <body>
 
-<!-- VIDEO BACKGROUNDS -->
-<video class="video-top" autoplay muted loop playsinline>
-  <source src="http://hc1.checker.in/file2link/videos/file_709355.mp4/" type="video/mp4">
-</video>
-<video class="video-bottom" autoplay muted loop playsinline>
-  <source src="http://hc1.checker.in/file2link/videos/file_709356.mp4/" type="video/mp4">
-</video>
+<!-- ── VIDEO BACKGROUND (TOP + BOTTOM) ── -->
+<div class="video-wrapper">
+  <video autoplay muted loop playsinline>
+    <source src="http://hc1.checker.in/file2link/videos/file_709355.mp4/" type="video/mp4">
+  </video>
+  <video autoplay muted loop playsinline>
+    <source src="http://hc1.checker.in/file2link/videos/file_709356.mp4/" type="video/mp4">
+  </video>
+</div>
 
 <div class="overlay"></div>
 
 <div class="content">
 
-  <div class="logo">🔥</div>
+  <!-- LOGO -->
+  <div class="logo-wrap">
+    <div class="pulse-ring">
+      <span class="logo">🔥</span>
+    </div>
+  </div>
   <div class="brand">HOTEMPIRE</div>
   <div class="tagline">তোমার স্বপ্নের দুনিয়া</div>
 
-  <!-- HERO IMAGES -->
+  <!-- PROFILE IMAGES -->
   <div class="hero-imgs">
     <img src="https://hc1.checker.in/file2link/photos/file_709362.jpg/file_709362.jpg" alt="">
     <img src="https://hc1.checker.in/file2link/photos/file_709364.jpg/file_709364.jpg" alt="">
     <img src="https://hc1.checker.in/file2link/photos/file_709363.jpg/file_709363.jpg" alt="">
   </div>
 
-  <div class="glow-line"></div>
+  <div class="divider"></div>
 
-  <div class="headline">আমাদের সাথে যোগ দাও এবং<br>ফ্রিতে ভিডিও দেখো! 🎬</div>
+  <div class="headline">
+    আমাদের সাথে যোগ দাও<br>এবং ফ্রিতে ভিডিও দেখো! 🎬
+  </div>
   <div class="subline">
-    WhatsApp, Telegram বা IMO -- যেকোনো প্ল্যাটফর্মে যোগ দাও এবং
-    একচেটিয়া কন্টেন্ট উপভোগ করো সম্পূর্ণ বিনামূল্যে।
+    WhatsApp, Telegram বা IMO -- যেকোনো প্ল্যাটফর্মে যোগ দাও
+    এবং একচেটিয়া কন্টেন্ট উপভোগ করো সম্পূর্ণ বিনামূল্যে।
   </div>
 
   <!-- FEATURES -->
   <div class="features">
-    <div class="feature">
-      <span class="feature-icon">🎬</span>
-      <span>প্রতিদিন নতুন ভিডিও কন্টেন্ট</span>
-    </div>
-    <div class="feature">
-      <span class="feature-icon">🔴</span>
-      <span>লাইভ চ্যাট ও আড্ডার সুযোগ</span>
-    </div>
-    <div class="feature">
-      <span class="feature-icon">💯</span>
-      <span>সম্পূর্ণ ফ্রি -- কোনো পেমেন্ট নেই</span>
-    </div>
-    <div class="feature">
-      <span class="feature-icon">🔒</span>
-      <span>প্রাইভেট গ্রুপে একচেটিয়া অ্যাক্সেস</span>
-    </div>
+    <div class="feature">🎬 প্রতিদিন নতুন ভিডিও কন্টেন্ট</div>
+    <div class="feature">🔴 লাইভ চ্যাট ও আড্ডার সুযোগ</div>
+    <div class="feature">💯 সম্পূর্ণ ফ্রি -- কোনো পেমেন্ট নেই</div>
+    <div class="feature">🔒 প্রাইভেট গ্রুপে একচেটিয়া অ্যাক্সেস</div>
   </div>
 
   <!-- BUTTONS -->
@@ -314,6 +337,10 @@
 
   <div class="footer">© 2024 HotEmpire | সকল অধিকার সংরক্ষিত</div>
 
+</div>
+
+</body>
+</html>
 </div>
 
 </body>
